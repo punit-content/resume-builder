@@ -1,0 +1,9 @@
+{
+  "name": "resume-builder",
+  "description": "Turns a resume or interview answers into an ATS-safe one-page PDF, tailored to a job when given, using only facts the user confirms.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Punit Tiwari"
+  },
+  "license": "MIT"
+}
