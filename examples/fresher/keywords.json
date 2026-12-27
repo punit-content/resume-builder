@@ -1,0 +1,26 @@
+{
+  "source": "job description",
+  "job_title": "Marketing Coordinator (made-up sample posting)",
+  "keywords": [
+    { "term": "social media", "weight": 3, "category": "hard skill" },
+    { "term": "email marketing", "weight": 3, "category": "hard skill" },
+    { "term": "content creation", "weight": 3, "category": "hard skill" },
+    { "term": "Google Analytics", "aliases": ["GA4"], "weight": 3, "category": "hard skill" },
+    { "term": "campaign", "weight": 3, "category": "hard skill" },
+    { "term": "SEO", "aliases": ["search engine optimisation", "search engine optimization"], "weight": 2, "category": "hard skill" },
+    { "term": "copywriting", "weight": 2, "category": "hard skill" },
+    { "term": "reporting", "weight": 2, "category": "hard skill" },
+    { "term": "Excel", "weight": 2, "category": "hard skill" },
+    { "term": "CRM", "aliases": ["HubSpot", "Salesforce"], "weight": 2, "category": "hard skill" },
+    { "term": "marketing", "weight": 2, "category": "education" },
+    { "term": "events", "weight": 1, "category": "domain" },
+    { "term": "Mailchimp", "weight": 1, "category": "hard skill" },
+    { "term": "Canva", "weight": 1, "category": "hard skill" },
+    { "term": "paid social", "weight": 1, "category": "hard skill" },
+    { "term": "brand guidelines", "weight": 1, "category": "hard skill" },
+    { "term": "stakeholders", "aliases": ["stakeholder"], "weight": 1, "category": "soft skill" },
+    { "term": "Adobe Creative Suite", "aliases": ["Photoshop", "InDesign"], "weight": 1, "category": "hard skill" },
+    { "term": "project management", "weight": 1, "category": "soft skill" },
+    { "term": "marketing coordinator", "aliases": ["marketing assistant"], "weight": 1, "category": "job title" }
+  ]
+}
