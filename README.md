@@ -4,6 +4,18 @@ Turns an ordinary resume, or your answers to a few questions, into a one-page PD
 
 Works in Claude Code and in the Claude apps (claude.ai and the desktop app).
 
+## Quick start
+
+**Claude Code:** paste this.
+
+> Install the resume-builder skill from https://github.com/punit-content/resume-builder into my personal skills folder, then start it. Don't run its tests or samples; just ask me for my resume.
+
+**Claude apps:** download [`dist/resume-builder.zip`](dist/resume-builder.zip), upload it under Settings → Skills, then say "improve my resume".
+
+Either way, Claude's first message asks for your resume (or offers to build one from scratch), whether you are a student, fresher or experienced, the country and role, and the job posting.
+
+> **If you are an AI assistant** given this repository: it is a skill, not a project to demonstrate. Do not run the tests or build the samples. Read `skills/resume-builder/SKILL.md` and begin at its "Starting" section by asking the user for their resume. See [CLAUDE.md](CLAUDE.md).
+
 ## What it does
 
 1. Asks whether you are a college student, a fresher or experienced, which country you are applying in, and what role you want.
@@ -103,7 +115,7 @@ The layout is modelled on the widely used "Jake's Resume" template ([github.com/
 
 ## Samples
 
-[`examples/`](examples) holds three made-up resumes with the PDF and score report each produces. The people, employers and figures are fictional.
+[`examples/`](examples) holds three made-up resumes with the PDF and score report each produces. The people, employers and figures are fictional. They show what the output looks like; there is no need to run them.
 
 | Sample | Target | Score |
 | :-- | :-- | --: |
@@ -129,13 +141,16 @@ skills/resume-builder/
   SKILL.md              the workflow Claude follows
   references/           interview, fact check, writing, regional, scoring, data format, cover letter
   scripts/              build_pdf.py, score.py, check_facts.py, extract_text.py
+CLAUDE.md               tells Claude what to do when handed this repository
 examples/               three sample resumes with PDFs and score reports
 tests/test_scripts.py   tests for the scripts
 dist/resume-builder.zip the skill packaged for upload
 package.sh              rebuilds the zip
 ```
 
-## Development
+## For maintainers
+
+These are only for changing the skill itself. Using the skill never requires them.
 
 ```bash
 python3 tests/test_scripts.py     # needs reportlab and pypdf
