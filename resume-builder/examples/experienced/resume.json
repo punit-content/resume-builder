@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "stage": "experienced",
+    "country": "United States",
+    "target_role": "Senior Backend Engineer",
+    "page_limit": 1,
+    "note": "Made-up sample. The person, employers and figures are fictional."
+  },
+  "header": {
+    "name": "Maya Okafor",
+    "contacts": [
+      "+1 (555) 013-2247",
+      "maya.okafor@example.com",
+      "linkedin.com/in/maya-okafor-example",
+      "github.com/mayaokafor-example",
+      "Austin, TX"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "text": "Backend engineer with 6 years of experience building payment and order systems in Go and Python on AWS. Designs distributed services, mentors engineers and owns reliability for high-traffic REST APIs."
+    },
+    {
+      "title": "Experience",
+      "entries": [
+        {
+          "title": "Senior Software Engineer",
+          "right": "Mar 2022 – Present",
+          "subtitle": "Ledgerline",
+          "subright": "Austin, TX",
+          "bullets": [
+            "Led the redesign of the payment authorization service in Go, cutting p95 latency from 420 ms to 180 ms across 3 AWS regions",
+            "Designed an event-driven order pipeline on Kafka and PostgreSQL that processes 2 million events a day with no data loss in failover tests",
+            "Mentored 4 engineers through design reviews and pairing sessions, 2 of whom were promoted to mid-level within a year",
+            "Introduced contract testing and CI/CD quality gates in GitHub Actions, reducing production rollbacks by 35%",
+            "Defined REST API standards with product and finance teams that were adopted by 6 backend teams"
+          ]
+        },
+        {
+          "title": "Software Engineer",
+          "right": "Jul 2019 – Feb 2022",
+          "subtitle": "Brightcart",
+          "subright": "Dallas, TX",
+          "bullets": [
+            "Built Python microservices for inventory and pricing on AWS (ECS, SQS, DynamoDB) serving 150 retail clients",
+            "Migrated a monolithic checkout module to Docker containers on Kubernetes, shortening release cycles from monthly to weekly",
+            "Optimized slow PostgreSQL queries and added Redis caching, lowering average checkout API response time by 40%",
+            "Wrote runbooks and Grafana on-call dashboards that reduced mean time to recovery from 50 minutes to 20 minutes"
+          ]
+        },
+        {
+          "title": "Software Engineering Intern",
+          "right": "May 2018 – Aug 2018",
+          "subtitle": "Brightcart",
+          "subright": "Dallas, TX",
+          "bullets": [
+            "Added pagination and filtering to the inventory REST API in Python and wrote integration tests for each endpoint",
+            "Fixed a stock-count race condition found during load testing, shipped ahead of the holiday sale"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "entries": [
+        {
+          "title": "ratecheck",
+          "title_detail": "Go, Redis, open source",
+          "right": "Jan 2023 – Present",
+          "bullets": [
+            "Wrote an open-source rate-limiting library in Go using Redis-backed token buckets, with documentation and benchmark tests",
+            "Reviewed and merged pull requests from outside contributors and published tagged releases through GitHub Actions"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Technical Skills",
+      "groups": [
+        { "label": "Languages", "items": ["Go", "Python", "SQL", "TypeScript"] },
+        { "label": "Backend", "items": ["REST APIs", "gRPC", "Kafka", "microservices", "distributed systems", "system design"] },
+        { "label": "Cloud and DevOps", "items": ["AWS (ECS, Lambda, SQS, DynamoDB)", "Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions"] },
+        { "label": "Data and Monitoring", "items": ["PostgreSQL", "Redis", "DynamoDB", "Grafana", "Prometheus"] }
+      ]
+    },
+    {
+      "title": "Education",
+      "entries": [
+        {
+          "title": "University of Texas at Dallas",
+          "right": "Richardson, TX",
+          "subtitle": "Bachelor of Science in Computer Science",
+          "subright": "Aug 2015 – May 2019"
+        }
+      ]
+    }
+  ]
+}

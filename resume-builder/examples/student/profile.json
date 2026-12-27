@@ -1,0 +1,24 @@
+{
+  "profile_version": 1,
+  "updated": "2026-12-27",
+  "note": "Made-up sample profile. Everything here is fictional.",
+  "stage": "student",
+  "country": "India",
+  "target_roles": ["Software Engineering Intern"],
+  "confirmed_facts": [
+    { "id": "F1", "claim": "CGPA 8.7/10 at the end of the fourth semester", "where": "Education", "source": "original resume", "status": "confirmed" },
+    { "id": "F2", "claim": "Campus Ride Share was used by 120 students in its first semester", "where": "Projects", "source": "interview answer", "status": "confirmed" },
+    { "id": "F3", "claim": "Lecture Notes Search covers 300 pages of course notes", "where": "Projects", "source": "interview answer", "status": "confirmed" },
+    { "id": "F4", "claim": "Wrote 45 unit tests with pytest", "where": "Projects", "source": "interview answer", "status": "corrected" },
+    { "id": "F5", "claim": "Fixed 14 bugs during the Trellis Labs internship", "where": "Experience", "source": "original resume", "status": "confirmed" },
+    { "id": "F6", "claim": "Organised 6 weekly problem-solving sessions for the Coding Club", "where": "Activities", "source": "interview answer", "status": "confirmed" },
+    { "id": "F7", "claim": "Led a team of 4 to the finals of the institute hackathon", "where": "Activities", "source": "original resume", "status": "confirmed" }
+  ],
+  "removed_claims": [
+    { "claim": "Improved search speed by 60%", "reason": "The user never measured it." }
+  ],
+  "named_terms": [],
+  "confirmed_skills": ["Java", "Python", "JavaScript", "TypeScript", "SQL", "C++", "React", "Node.js", "Express", "Spring Boot", "FastAPI", "Git", "Docker", "AWS EC2", "GitHub Actions", "PostgreSQL", "MongoDB"],
+  "skill_gaps": ["Linux"],
+  "presentation_choices": []
+}

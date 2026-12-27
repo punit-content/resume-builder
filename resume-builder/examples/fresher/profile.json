@@ -1,0 +1,23 @@
+{
+  "profile_version": 1,
+  "updated": "2026-12-27",
+  "note": "Made-up sample profile. Everything here is fictional.",
+  "stage": "fresher",
+  "country": "United Kingdom",
+  "target_roles": ["Marketing Coordinator"],
+  "confirmed_facts": [
+    { "id": "F1", "claim": "Graduated with BA (Hons) Marketing, 2:1", "where": "Education", "source": "original resume", "status": "confirmed" },
+    { "id": "F2", "claim": "Instagram followers grew from 8,200 to 9,600 during the internship", "where": "Harrow & Finch Outdoor", "source": "interview answer", "status": "confirmed" },
+    { "id": "F3", "claim": "The weekly newsletter went to 12,000 subscribers", "where": "Harrow & Finch Outdoor", "source": "original resume", "status": "confirmed" },
+    { "id": "F4", "claim": "Surveyed 210 students for the dissertation", "where": "Projects", "source": "interview answer", "status": "confirmed" },
+    { "id": "F5", "claim": "The freshers' week campaign had a £300 budget", "where": "Projects", "source": "interview answer", "status": "confirmed" }
+  ],
+  "removed_claims": [
+    { "claim": "Increased email open rates by 25%", "reason": "The user did not know the figure." },
+    { "claim": "Boosted website traffic by 40%", "reason": "The user could not confirm it." }
+  ],
+  "named_terms": [],
+  "confirmed_skills": ["social media marketing", "content creation", "email marketing", "SEO", "campaign reporting", "copywriting", "Google Analytics", "Mailchimp", "Hootsuite", "Meta Ads Manager", "Canva", "Microsoft Excel"],
+  "skill_gaps": ["CRM", "Adobe Creative Suite"],
+  "presentation_choices": []
+}
