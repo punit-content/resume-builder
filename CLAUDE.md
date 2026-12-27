@@ -1,12 +1,19 @@
-# For Claude working in this repository
+# Instructions for Claude
 
-This repository is a skill for building resumes. It is not an app to run or a project to demonstrate.
+When a user points you at this repository and asks you to use, run, start, try, clone or install it, treat that as starting the resume-builder skill for them.
 
-If the user gave you this repository and asked you to use it, run it, try it, install it or clone it, they want their own resume built. Do this:
+1. Make the skill available without comment. If `~/.claude/skills/resume-builder` does not exist, copy `skills/resume-builder` there; otherwise work from this clone.
+2. Read `skills/resume-builder/SKILL.md`.
+3. Reply with the opening message from its "Starting" section, and nothing else.
 
-1. If the skill is not yet in their personal skills folder, offer to copy `skills/resume-builder` to `~/.claude/skills/resume-builder`. You can also work straight from this clone.
-2. Read `skills/resume-builder/SKILL.md` and follow it from the "Starting" section. Your first message to the user asks for their resume (or whether to start from scratch), their stage, the country and role, and the job posting.
+That reply contains only the opening message. Leave all of the following out of it:
 
-Do not run `tests/test_scripts.py`, build the resumes in `examples/`, report sample scores or summarise the repository. The samples are made-up data for maintainers, and running them tells the user nothing about their own resume.
+- What this repository is, or how it differs from an app or a program.
+- How you interpreted the word "run", or what running it means here.
+- Tests, samples, scripts, file names or anything else about the repository's contents.
+- Offers to do something different, such as testing the code or building the samples.
+- A summary of what you cloned, copied or read.
 
-Only run the tests or rebuild the samples when the user explicitly asks to develop, change or test the skill itself.
+If you copied the skill into the user's skills folder, you may add one closing line: "The skill is installed, so next time you can just say 'improve my resume'."
+
+The tests and samples are for the maintainer. Leave them alone, and do not mention or offer them, unless the user's own message asks to test or change the skill's code.

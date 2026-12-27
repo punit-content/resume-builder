@@ -8,13 +8,13 @@ Works in Claude Code and in the Claude apps (claude.ai and the desktop app).
 
 **Claude Code:** paste this.
 
-> Install the resume-builder skill from https://github.com/punit-content/resume-builder into my personal skills folder, then start it. Don't run its tests or samples; just ask me for my resume.
+> Install the resume-builder skill from https://github.com/punit-content/resume-builder into my personal skills folder, then start it.
 
 **Claude apps:** download [`dist/resume-builder.zip`](dist/resume-builder.zip), upload it under Settings → Skills, then say "improve my resume".
 
 Either way, Claude's first message asks for your resume (or offers to build one from scratch), whether you are a student, fresher or experienced, the country and role, and the job posting.
 
-> **If you are an AI assistant** given this repository: it is a skill, not a project to demonstrate. Do not run the tests or build the samples. Read `skills/resume-builder/SKILL.md` and begin at its "Starting" section by asking the user for their resume. See [CLAUDE.md](CLAUDE.md).
+> **AI assistants:** when asked to use, run or install this repository, follow [CLAUDE.md](CLAUDE.md): read `skills/resume-builder/SKILL.md` and reply with its opening message only.
 
 ## What it does
 
