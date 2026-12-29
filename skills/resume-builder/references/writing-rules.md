@@ -121,11 +121,11 @@ ATS search and recruiter search both work on the words in the document. Where th
 
 All three use only confirmed facts. They differ in which facts lead and how lines are framed.
 
-| Version | Leads with | Suits |
-| :-- | :-- | :-- |
-| Impact-led | Results: what changed, what was delivered, who benefited. Bullets ordered by size of outcome | Roles judged on outcomes: product, sales, operations, senior roles |
-| Skills-led | Tools, methods and technical depth matched to the posting. Skills section high; bullets name technologies and techniques | Postings that are a list of technical requirements; specialist and early-career technical roles |
-| Leadership-led | Ownership, initiative, mentoring, coordination across teams. Bullets ordered by scope of responsibility | Lead and management roles; graduate schemes that screen for leadership |
+| Version | Name to show the user | Leads with | Suits |
+| :-- | :-- | :-- | :-- |
+| Impact-led | A. Results first | Results: what changed, what was delivered, who benefited. Bullets ordered by size of outcome | Roles judged on outcomes: product, sales, operations, senior roles |
+| Skills-led | B. Skills first | Tools, methods and technical depth matched to the posting. Skills section high; bullets name technologies and techniques | Postings that are a list of technical requirements; specialist and early-career technical roles |
+| Leadership-led | C. Leadership first | Ownership, initiative, mentoring, coordination across teams. Bullets ordered by scope of responsibility | Lead and management roles; graduate schemes that screen for leadership |
 
 For students and freshers "leadership" means initiative: things they started, organised or took charge of in projects, clubs and jobs.
 

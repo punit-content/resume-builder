@@ -166,8 +166,19 @@ Never do any of these to move the number:
 
 ## What to tell the user about the score
 
-- The total and the three parts.
-- That 90 or more is the target, and whether it was met.
-- If it was not met, exactly why: which requirements they do not have. This is useful to them. It tells them how strong a match this job is and what an interviewer will probe.
-- That this is the skill's own measure of parsing and keyword fit. Online checkers and employer systems each use their own method and may show a different number.
-- That the score measures the document, not their chances. A high score gets the resume read; the interview decides the rest.
+Say it in plain words, without the terms used in this file. For example:
+
+> **Your score: 88 out of 100.** I check three things:
+> - Does it use the words from the job ad? 40 out of 50
+> - Can the software companies use to sort resumes read it properly? 25 out of 25
+> - Is it clearly written? 23 out of 25
+>
+> I aim for 90. You're just under because the ad asks for two things you haven't done yet: a CRM tool and Adobe software. I've left those out because they wouldn't be true.
+
+Cover these points:
+
+- The total and the three parts, named as above.
+- That 90 or more is the aim, and whether it was reached.
+- If it was not reached, exactly why: which things the job asks for that they do not have. This is useful to them. It tells them how close a match this job is and what an interviewer will ask about.
+- That this is your own check. Other checking websites and each company's software work in their own way and may show a different number.
+- That the score is about the document, not their chances. A high score gets the resume read; the interview decides the rest.

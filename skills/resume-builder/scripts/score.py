@@ -296,7 +296,8 @@ def score_keywords(keyword_file, pdf_norm, body_norm):
         warnings.append("Possible keyword stuffing (used more than 8 times): %s."
                         % ", ".join(stuffed))
     lost = [{"part": "keywords", "points": round(50.0 * r["weight"] / total_w, 1),
-             "reason": 'Missing keyword "%s" (weight %d)' % (r["term"], r["weight"])}
+             "reason": 'The job ad asks for "%s" (%s) and it is not on the resume'
+                       % (r["term"], {3: "must-have", 2: "good to have", 1: "bonus"}[r["weight"]])}
             for r in rows if not r["matched"]] if total_w else []
     def uses_evidence(row):
         # Only skills and tools are worth flagging; a degree or a job title is not
@@ -570,46 +571,68 @@ def score_writing(info, ratings):
 # Report
 # --------------------------------------------------------------------------
 
+PLAIN_CHECK_NAMES = {
+    "Text can be extracted": "Software can read the text",
+    "Text survives extraction intact": "Every line is read back correctly",
+    "Reading order": "Sections are read in the right order",
+    "Page limit": "Fits on the page",
+    "Contact details": "Email and phone are at the top",
+    "Standard section headings": "Section titles are the usual ones",
+    "Dates": "Dates are written the same way",
+    "Clean characters and file size": "No odd characters, small file",
+    "Bullets open with an action verb": "Lines start with a strong action word",
+    "Bullet length": "Lines are a good length",
+    "No filler or first person": "No empty phrases, no \"I\" or \"my\"",
+    "Varied opening verbs": "Lines start with different words",
+    "Bullets per entry": "A sensible number of lines per job or project",
+    "Bullets state concrete outcomes": "Lines say what came of the work",
+    "Bullets": "Lines under each job or project",
+}
+PLAIN_WEIGHTS = {3: "must-have", 2: "good to have", 1: "bonus"}
+
+
 def markdown_report(report):
+    """The report the user reads. Plain words; no terms from the rubric."""
     kw, fmt, wr = report["keywords"], report["format"], report["writing"]
-    out = ["# Resume score report", ""]
-    out.append("**Total: %s / 100** (target %d: %s)" % (
-        report["total"], TARGET, "met" if report["target_met"] else "not met"))
-    out += ["", "This score uses the resume-builder rubric. It is not the score of any "
-                "specific applicant tracking system or third-party checker.", ""]
-    out += ["| Part | Score | Out of |", "| :-- | --: | --: |",
-            "| Keyword match | %s | 50 |" % kw["score"],
-            "| Format and parsing | %s | 25 |" % fmt["score"],
-            "| Writing quality | %s | 25 |" % wr["score"], ""]
-    out += ["## Keywords", "",
-            "Measured against: %s" % report.get("keyword_source", "keyword list"), "",
-            "Matched %d of %d." % (len(kw["matched"]), kw["total_keywords"]), ""]
+    out = ["# Your resume report", ""]
+    out.append("**Score: %s out of 100.** The aim is %d or more: %s." % (
+        report["total"], TARGET,
+        "reached" if report["target_met"] else "not reached yet"))
+    out += ["", "This is the resume builder's own check. Other checking websites, and the "
+                "software each company uses to sort resumes, work in their own way and "
+                "may show a different number.", ""]
+    out += ["| What was checked | Score | Out of |", "| :-- | --: | --: |",
+            "| Does it use the words from the job ad? | %s | 50 |" % kw["score"],
+            "| Can resume-sorting software read it? | %s | 25 |" % fmt["score"],
+            "| Is it clearly written? | %s | 25 |" % wr["score"], ""]
+    out += ["## Words from the job ad", "",
+            "Compared with: %s" % report.get("keyword_source", "the usual needs of this job"),
+            "", "%d of the %d things the job asks for are on your resume."
+            % (len(kw["matched"]), kw["total_keywords"]), ""]
     if kw["missing"]:
-        out.append("Missing (these are gaps unless you have real experience with them):")
+        out.append("Not on your resume. Add one only if you have really done it; otherwise "
+                   "expect to be asked about it:")
         out.append("")
         for r in sorted(kw["missing"], key=lambda r: -r["weight"]):
-            label = {3: "required", 2: "preferred", 1: "nice to have"}[r["weight"]]
-            out.append("- %s (%s)" % (r["term"], label))
+            out.append("- %s (%s)" % (r["term"], PLAIN_WEIGHTS[r["weight"]]))
         out.append("")
     if kw["skills_only"]:
-        out.append("Matched, but not named in any bullet or in the summary (a skill is "
-                   "stronger with a line showing where it was used): "
-                   + ", ".join(kw["skills_only"]))
+        out.append("Listed as a skill, but no line shows where you used it. A skill is "
+                   "more convincing with an example: " + ", ".join(kw["skills_only"]))
         out.append("")
-    out += ["## Format and parsing", "", "| Check | Points | Detail |", "| :-- | --: | :-- |"]
-    for c in fmt["checks"]:
-        out.append("| %s | %s / %s | %s |" % (c["check"], c["points"], c["max"], c["detail"]))
-    out += ["", "## Writing quality", "", "| Check | Points | Detail |", "| :-- | --: | :-- |"]
-    for c in wr["checks"]:
-        out.append("| %s | %s / %s | %s |" % (c["check"], c["points"], c["max"], c["detail"]))
-    out.append("")
+    for title, part in (("Can resume-sorting software read it?", fmt),
+                        ("Is it clearly written?", wr)):
+        out += ["## " + title, "", "| Check | Points | What was found |", "| :-- | --: | :-- |"]
+        for c in part["checks"]:
+            out.append("| %s | %s / %s | %s |" % (
+                PLAIN_CHECK_NAMES.get(c["check"], c["check"]), c["points"], c["max"],
+                c["detail"]))
+        out.append("")
     if report["lost_points"]:
-        out += ["## What cost the most points", ""]
+        out += ["## Where points were lost", ""]
         for item in report["lost_points"][:10]:
             out.append("- %s points: %s" % (item["points"], item["reason"]))
         out.append("")
-    if report["warnings"]:
-        out += ["## Warnings", ""] + ["- " + w for w in report["warnings"]] + [""]
     return "\n".join(out)
 
 

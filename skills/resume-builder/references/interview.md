@@ -1,6 +1,6 @@
 # Interviewing the user
 
-The interview exists to find true material the resume is missing. Ask only what would change the resume, in batches of three to five, and stop when you have enough.
+The interview exists to find true material the resume is missing. Ask only what would change the resume, at most three questions at a time, and stop when you have enough.
 
 ## Contents
 
@@ -14,23 +14,34 @@ The interview exists to find true material the resume is missing. Ask only what 
 
 ## How to ask
 
+**Ask so that a 15-year-old could answer.** Short question, everyday words, one thing at a time, and an example of a good answer when the question is open.
+
+| Hard to answer | Easy to answer |
+| :-- | :-- |
+| "Describe your key responsibilities and quantifiable achievements in this role." | "What did you do in this job on a normal day? Two or three things is enough, like 'served customers' or 'fixed bugs in the app'." |
+| "What was the business impact?" | "Did anything get better because of your work? For example faster, cheaper, fewer mistakes, more people using it." |
+| "What is your tech stack?" | "Which tools or programming languages did you use for this?" |
+| "Do you have leadership experience?" | "Have you ever been in charge of something: a team, a club, an event, a project? Yes or no." |
+
+Where the answers are fixed, give choices to pick from (yes / no / not sure, or A, B, C). If you have a tool that shows clickable choices, use it.
+
 **Ask open questions about numbers. Never offer a figure.**
 
 | Leading (do not ask) | Open (ask this) |
 | :-- | :-- |
-| "Did that improve performance by around 30%?" | "Did you measure the improvement? If so, what were the before and after?" |
-| "So you managed about 10 people?" | "How many people reported to you?" |
-| "Would you say it saved hundreds of hours?" | "What did it save, and do you know how much?" |
+| "Did that improve performance by around 30%?" | "Did it get faster? If you measured it, what was it before and after?" |
+| "So you managed about 10 people?" | "How many people were in your team?" |
+| "Would you say it saved hundreds of hours?" | "Did it save time? Do you know how much?" |
 
-Follow each with permission not to know: "It's fine if you don't have a figure; I'll describe it in words." People who feel pressed for a number make one up.
+Follow each with permission not to know: "If you don't know the number, that's fine. I'll say it in words." People who feel pressed for a number make one up.
 
-**Ask about one thing at a time.** "Tell me about your last job" produces a paragraph of duties. "In the billing project, what part did you build yourself?" produces a bullet.
+**Ask about one thing at a time.** "Tell me about your last job" produces a paragraph of duties. "In the billing project, which part did you build yourself?" produces a line for the resume.
 
-**Tie questions to the resume or the job.** "The posting asks for stakeholder management. Is there a time you had to get agreement from people outside your team?" is easier to answer than "Describe your soft skills."
+**Tie questions to the resume or the job, and explain the ad's terms.** "The ad asks for 'stakeholder management' (getting people outside your team to agree on something). Have you done that? When?" is easier to answer than "Describe your soft skills."
 
 **Accept short answers.** If the user answers in fragments, work with the fragments and ask one follow-up, not five.
 
-**Number your questions** so the user can answer "1: yes, 2: no, 3: ..." quickly.
+**Number your questions** so the user can answer "1 yes, 2 no, 3 ..." quickly.
 
 ## Starting from scratch
 

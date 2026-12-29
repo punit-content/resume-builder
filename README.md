@@ -6,11 +6,22 @@ Works in Claude Code and in the Claude apps (claude.ai and the desktop app).
 
 ## Quick start
 
-**Claude Code:** paste this.
+**Claude Code:** install once by pasting this line in a terminal.
 
-> Install the resume-builder skill from https://github.com/punit-content/resume-builder into my personal skills folder, then start it.
+```bash
+rm -rf /tmp/resume-builder && git clone --depth 1 https://github.com/punit-content/resume-builder /tmp/resume-builder && mkdir -p ~/.claude/skills && cp -r /tmp/resume-builder/skills/resume-builder ~/.claude/skills/
+```
 
-**Claude apps:** download [`dist/resume-builder.zip`](dist/resume-builder.zip), upload it under Settings → Skills, then say "improve my resume".
+Then start a new Claude Code session and type `/resume-builder`, or just say "improve my resume". The skill stays installed for every later session.
+
+Alternatively, install it as a plugin from inside Claude Code:
+
+```
+/plugin marketplace add punit-content/resume-builder
+/plugin install resume-builder@resume-builder
+```
+
+**Claude apps:** download [`dist/resume-builder.zip`](dist/resume-builder.zip), upload it once under Settings → Skills, then say "improve my resume".
 
 Either way, Claude's first message asks for your resume (or offers to build one from scratch), whether you are a student, fresher or experienced, the country and role, and the job posting.
 
@@ -18,15 +29,15 @@ Either way, Claude's first message asks for your resume (or offers to build one 
 
 ## What it does
 
-1. Asks whether you are a college student, a fresher or experienced, which country you are applying in, and what role you want.
-2. Reads your current resume (PDF, Word or pasted text), or interviews you from scratch.
-3. Reads the job posting from a link. If the site blocks reading, it asks you to paste the text.
-4. Asks a few targeted questions about what is missing.
-5. Shows you one list of every number and strong claim it plans to use. You mark each as correct, wrong or don't know. Anything you don't confirm is left out and reworded.
-6. Shows three versions as text (impact-led, skills-led, leadership-led). You pick one or mix them.
-7. Builds the PDF, scores it out of 100, asks whether you have experience with the keywords still missing, and adds only the ones you confirm.
-8. Gives you the PDF and a score report, and offers a cover letter.
-9. Saves your confirmed details to a profile file, so tailoring to the next job takes minutes.
+1. Asks three simple questions: do you have a resume, are you still studying or already working, and what kind of job you want and where.
+2. Reads your current resume (PDF, Word or pasted text), or asks you questions and writes one from scratch.
+3. Reads the job ad from a link. If the site blocks reading, it asks you to paste the text.
+4. Asks a few short questions about what is missing, three at a time, in plain words.
+5. Runs a quick truth check: one list of every number and strong claim it plans to use. You answer yes, no or not sure. Anything you are not sure of is left out and reworded.
+6. Shows three versions as text (results first, skills first, leadership first). You pick one or mix them.
+7. Builds the PDF, scores it out of 100, asks whether you have really used the things the job ad asks for that are still missing, and adds only the ones you confirm.
+8. In Claude Code, has two independent reviewers read the finished resume cold. They see only the PDF and the job ad, not the conversation. One acts as a recruiter, the other as the hiring manager.
+9. Gives you the PDF and one report, and offers a cover letter.
 
 ## The honesty rules
 
@@ -61,26 +72,13 @@ If you cannot find a Skills section, your plan or organisation may not have skil
 
 ### Claude Code
 
-The simplest way is to give Claude Code this repository's link and ask it to install the skill:
+Use the one-line command or the plugin commands in the Quick start above. Both are one-time installs.
+
+If you prefer, give Claude Code this repository's link and ask it to do the install:
 
 > Install the resume-builder skill from this repository into my personal skills folder: (paste the link)
 
-Or do it by hand. Copy the repository's link from the green **Code** button on GitHub, then:
-
-```bash
-git clone <the link you copied>
-mkdir -p ~/.claude/skills
-cp -r resume-builder/skills/resume-builder ~/.claude/skills/
-```
-
-Start a new Claude Code session afterwards so the skill is picked up.
-
-It can also be installed as a plugin from inside Claude Code, using the account and repository name from this page's address:
-
-```
-/plugin marketplace add <account>/<repository>
-/plugin install resume-builder@resume-builder
-```
+To update later, run the one-line command again; it overwrites the old copy.
 
 Claude Code also needs Python 3.9 or later with two libraries. The skill offers to install them on first use, or you can do it yourself:
 
@@ -102,14 +100,15 @@ Start a conversation and ask, for example:
 
 In Claude Code you can also type `/resume-builder`.
 
-To tailor for another job later, give Claude the `profile.json` it saved. In Claude Code it is in `resume-output/`. In the Claude apps you download it at the end and upload it next time.
+In Claude Code your answers are saved in a hidden working folder inside `resume-output/`, so matching the resume to another job later needs no repeat interview. The Claude apps keep nothing between chats, so there you start again each time.
 
 ## What you get
 
+Two files, and a third only if you ask for it:
+
 - `Firstname_Lastname_Resume.pdf`: single column, standard headings, selectable text, Letter or A4 by country. Bullets are drawn as shapes, so no stray bullet characters reach a parser.
-- A score report with matched and missing keywords and what cost points.
+- `Resume_Report.md`: the score in plain words, what the job ad asks for that is missing, and (in Claude Code) what the two independent reviewers said, including the interview questions to prepare for.
 - Optionally a cover letter as PDF and plain text.
-- `profile.json` with your confirmed facts.
 
 The layout is modelled on the widely used "Jake's Resume" template ([github.com/jakegut/resume](https://github.com/jakegut/resume)), rebuilt here in Python so that no LaTeX installation is needed.
 
@@ -131,7 +130,8 @@ The fresher sample is under 90 because the made-up posting asks for things that 
 - **PDF only.** If an employer asks for a Word file, this skill does not produce one.
 - **No photos.** Where a photo is customary, the skill tells you and leaves it to you.
 - **English only** for the resume. The conversation can be in your language.
-- **Claude apps keep no files between chats**, so the profile has to be downloaded and uploaded again.
+- **Claude apps keep no files between chats**, so there the skill does not remember your answers from last time.
+- **The independent review runs only in Claude Code.** The Claude apps cannot start separate reviewers, so that step is skipped there.
 - **A high score is not an offer.** It means the resume parses cleanly and matches the posting's wording. The interview decides the rest.
 
 ## Repository layout
@@ -139,7 +139,7 @@ The fresher sample is under 90 because the made-up posting asks for things that 
 ```
 skills/resume-builder/
   SKILL.md              the workflow Claude follows
-  references/           interview, fact check, writing, regional, scoring, data format, cover letter
+  references/           interview, fact check, writing, regional, scoring, independent review, data format, cover letter
   scripts/              build_pdf.py, score.py, check_facts.py, extract_text.py
 CLAUDE.md               tells Claude what to do when handed this repository
 examples/               three sample resumes with PDFs and score reports

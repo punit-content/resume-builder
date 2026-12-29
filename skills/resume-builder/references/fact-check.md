@@ -29,22 +29,22 @@ Never put a number on the list that you thought of yourself. If a bullet would b
 
 ## How to present it
 
-One list, numbered, in the order the items will appear in the resume. Keep each item to the claim itself.
+One list, numbered, in the order the items will appear in the resume. Keep each item to the claim itself, in plain words, and say in brackets where it came from. Call it a quick truth check when talking to the user.
 
-> Before I write the final version, please check these. Everything here will appear on your resume, and an interviewer can ask about any of it.
+> Before I write the final version, a quick truth check. An interviewer can ask you about anything on your resume, so I only want to include things you're sure of.
 >
-> For each one tell me: **correct**, **wrong** (and the right value), or **don't know**. Anything you're not sure of, I'll leave out and reword.
+> For each line, tell me **yes** (it's right), **no** (and tell me the right one), or **not sure**. If you're not sure, I'll leave the number out and say it in words. That's completely fine.
 >
-> | # | What the resume will say | Where it came from |
-> | :-- | :-- | :-- |
-> | 1 | Cut page load time from 4.2 s to 1.9 s | Your current resume |
-> | 2 | Led a team of 5 engineers | Your answer earlier |
-> | 3 | Served 12,000 monthly users | Your current resume |
-> | 4 | Dean's List, 2023 and 2024 | Your current resume |
+> 1. Cut page load time from 4.2 s to 1.9 s (from your resume)
+> 2. Led a team of 5 engineers (you told me)
+> 3. Served 12,000 monthly users (from your resume)
+> 4. Dean's List, 2023 and 2024 (from your resume)
 >
-> You can reply in short form, for example: "1, 2, 4 correct. 3 don't know."
+> Short answers are fine, like: "1 yes, 2 yes, 3 not sure, 4 yes".
 
-A reply of "all correct" is a valid confirmation. So is a reply that lists only the exceptions ("all fine except 3").
+A reply of "all yes" is a valid confirmation. So is a reply that lists only the exceptions ("all fine except 3").
+
+If you have a tool that shows clickable choices and the list is short (four items or fewer), you can ask each one with yes / no / not sure buttons. For longer lists the numbered message is quicker for the user.
 
 ## Reading the answers
 

@@ -1,6 +1,6 @@
 # Data formats and script commands
 
-The scripts read JSON files. The user never sees these; write them yourself. All text is UTF-8. Wrap a phrase in `**double asterisks**` to make it bold inside a bullet; use this rarely.
+The scripts read JSON files. These are working files: write them yourself, keep them in the working folder (`resume-output/.work/` in Claude Code), and never show, list or hand them to the user. The only files the user receives are the resume PDF, `Resume_Report.md` and, if asked for, the cover letter PDF. All text is UTF-8. Wrap a phrase in `**double asterisks**` to make it bold inside a bullet; use this rarely.
 
 ## Contents
 
@@ -193,7 +193,7 @@ The user's confirmed record. It is what makes the next run fast, and what `build
 | `confirmed_facts` | One entry per fact the user confirmed. `status` is `confirmed` (correct as shown) or `corrected` (the user gave the right value, which is what `claim` holds; the old wrong value is not recorded anywhere). Write the claim in the words the resume line uses, with the number exactly as it will appear |
 | `removed_claims` | Claims the user did not confirm. Never use them and do not ask again |
 | `named_terms` | Names that contain a number but are not claims: versions, standards, product names (`Python 3`, `ISO 27001`, `3D`, `24/7`). A number is cleared only where it sits inside that exact term |
-| `confirmed_skills` | Skills the user said they have really used. Add to it whenever they confirm one, at the fact check or when asked about missing keywords |
+| `confirmed_skills` | Skills the user said they have really used. Add to it whenever they confirm one, at the truth check or when asked about missing keywords |
 | `skill_gaps` | Keywords from a posting that the user said they do not have, did not know about, or asked to add without having used |
 | `presentation_choices` | Layout or wording choices the user made after being told the downside |
 | `history` | The full material you collected, so a later run can pick different content for a different job without re-interviewing. The shape above is a suggestion; no script reads it. Keep every role, project and detail, including what did not fit this resume |
@@ -241,7 +241,7 @@ python3 scripts/build_pdf.py resume.json -o Maya_Okafor_Resume.pdf --profile pro
 # Number the bullets, then score with one outcome rating per bullet
 python3 scripts/score.py --resume resume.json --list-bullets
 python3 scripts/score.py --pdf Maya_Okafor_Resume.pdf --resume resume.json \
-    --keywords keywords.json --outcome-ratings 2,1,2,2,0,1 --md score_report.md
+    --keywords keywords.json --outcome-ratings 2,1,2,2,0,1 --md Resume_Report.md
 
 # Build a cover letter
 python3 scripts/build_pdf.py cover.json -o Maya_Okafor_Cover_Letter.pdf --type cover --profile profile.json
